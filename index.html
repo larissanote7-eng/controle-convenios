@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="senha" placeholder="Senha"><br><br>
+
+<button onclick="login()">Entrar</button>
+
+<!-- Firebase (NÃO MUDA ISSO) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCSbmpudc8ZRpQ8lfq6i251Vn__TVfQqks",
+  authDomain: "controle-convenio.firebaseapp.com",
+  projectId: "controle-convenio",
+  storageBucket: "controle-convenio.firebasestorage.app",
+  messagingSenderId: "611944799680",
+  appId: "1:611944799680:web:ceef87cc255f86dc5c3c25"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+function login() {
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  firebase.auth().signInWithEmailAndPassword(email, senha)
+    .then(() => {
+      window.location.href = "dashboard.html";
+    })
+    .catch(() => {
+      alert("Erro no login");
+    });
+}
+</script>
+
+</body>
+</html>
